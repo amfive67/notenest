@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #4f0707;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Registration Form</h2>
+    <form action="alogin.php" method="post">
+        <label for="fname">Student ID:</label>
+        <input type="text" id="fname" name="fname" required>
+
+        <label for="lname">First Name:</label>
+        <input type="text" id="lname" name="lname" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" minlength="8" required>
+
+        <label for="gender">Gender:</label>
+        <select id="gender" name="gender" required>
+            <option value="">Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+        </select>
+
+        <button type="submit">Register</button>
+    </form>
+    </body>
+
+    
+        
+            <?php
+		$conn=mysqli_connect("localhost","root","","raj");
+if(!$conn)
+{
+	die("error server connection lost");
+}
+
+		$id=$_POST['fname'];
+		$name=$_POST['lname'];
+		$email=$_POST['email'];
+		$password=$_POST['password'];
+		$gender=$_POST['gender'];
+		echo "welcome back ".$id;
+		
+
+		
+	$sql="INSERT INTO `cmf`(`Student ID`, `First Name`, `Email`, `Password`, `Gender`) VALUES ('$id','$name','$email','$password','$gender')";
+          if(mysqli_query($conn,$sql))
+           {
+		echo "successfully data insert";
+      	   }
+	else{
+		echo "error to data insert";
+	    }
+
+?>
+     
+
+</html>

@@ -1,1 +1,42 @@
+<html>
+<head>
+    <title>json data</title>
+</head>
+<body>
+    <h1>jason data in table format on browser</h1>
+    <table id="tab" border="1">
+        <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>age</th>
+        </tr>
+        <tbody>
 
+        </tbody>
+    </table>
+    <script>
+        let student={
+            "student":[
+                {"id":1,"name":"ok1","age":12},
+                {"id":2,"name":"ok2","age":13},
+                {"id":3,"name":"ok3","age":14},
+                {"id":4,"name":"ok4","age":17},
+            ]
+        };
+
+        let tablebody=document.querySelector("#tab tbody");
+
+        student.student.forEach(
+            student=>{
+                let row=`<tr>
+    <td>${student.id}</td>
+    <td>${student.name}</td>
+    <td>${student.age}</td>
+</tr>`
+
+tablebody.innerHTML+=row;
+            }
+        )
+    </script>
+</body>
+</html>

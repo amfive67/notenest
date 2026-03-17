@@ -1,42 +1,26 @@
-<html>
-<head>
-    <title>json data</title>
-</head>
-<body>
-    <h1>jason data in table format on browser</h1>
-    <table id="tab" border="1">
-        <tr>
-            <th>id</th>
-            <th>name</th>
-            <th>age</th>
-        </tr>
-        <tbody>
+private void button1_Click(object sender, EventArgs e)
+{
+    string connstring = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=D:\SYBCA-sem4\net programing\demo2\database";
 
-        </tbody>
-    </table>
-    <script>
-        let student={
-            "student":[
-                {"id":1,"name":"ok1","age":12},
-                {"id":2,"name":"ok2","age":13},
-                {"id":3,"name":"ok3","age":14},
-                {"id":4,"name":"ok4","age":17},
-            ]
-        };
+    using (OleDbConnection conn = new OleDbConnection(connstring))
+    {
+        string sql = "insert into db (na,pw) values(?,?)";
 
-        let tablebody=document.querySelector("#tab tbody");
+        using (OleDbCommand cmd = new OleDbCommand(sql, conn))
+        {
+            cmd.Parameters.AddWithValue("?", textBox1.Text);
+            cmd.Parameters.AddWithValue("?", textBox2.Text);
 
-        student.student.forEach(
-            student=>{
-                let row=`<tr>
-    <td>${student.id}</td>
-    <td>${student.name}</td>
-    <td>${student.age}</td>
-</tr>`
-
-tablebody.innerHTML+=row;
+            try
+            {
+                conn.Open();
+                cmd.ExecuteNonQuery();
+                MessageBox.Show("succesfull");
             }
-        )
-    </script>
-</body>
-</html>
+            catch (Exception ex)
+            {
+                MessageBox.Show("error " + ex.Message);
+            }
+        }
+    }
+}
